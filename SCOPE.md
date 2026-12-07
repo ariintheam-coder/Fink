@@ -4,7 +4,7 @@ The goal of CrossPoint Reader is to create an efficient, open-source reading exp
 
 ## 1. Core Mission
 
-To provide a lightweight, high-performance firmware that maximizes the potential of ESP32-based e-reader hardware, prioritizing legibility, performance, and usability over "swiss-army-knife" functionality.
+To provide a lightweight, high-performance firmware that maximizes the potential of ESP32-based e-reader hardware, prioritizing legibility, performance, and usability with "swiss-army-knife" functionality.
 
 CrossPoint is **not** a kitchen-sink firmware, and it is **not** Xteink-only. We want clean, maintainable code that the community can build on, and that runs across the range of ESP32 e-reader devices (ESP32-C3, ESP32-S3, and adjacent variants). Every accepted change should make that goal easier, not harder. Device-specific code should live behind the HAL / SDK boundary so the reader core stays portable.
 
@@ -25,7 +25,7 @@ During this period, the priorities are:
 * **Memory footprint:** Reducing DRAM usage and heap fragmentation. The ESP32-C3 is the tightest target and sets the ceiling, but the gains benefit every ESP32 variant we run on. 
 * **Flash footprint:** Trimming binary size to leave room for additional device targets and features. 
 * **Code cleanup:** Refactoring, removing dead code, tightening abstractions, and improving readability. 
-* **Reading experience:** EPUB parsing and rendering, typography, hyphenation, line spacing, font handling, and legibility improvements.
+* **Reading experience and features:** EPUB parsing and rendering, typography, hyphenation, line spacing, font handling, and legibility improvements.
 
 ### Temporarily Closed Areas
 
@@ -49,15 +49,7 @@ If you are unsure whether your idea falls into one of these categories, open a D
 * **Library Management:** Simple, intuitive ways to organize and navigate a local book collection. 
 * **Memory, Flash, and Code Quality:** Refactors and cleanups that reduce resource use or improve maintainability, even without a user-visible feature.
 
-### Out-of-Scope
-
-*Rejected because they compromise the device's stability, maintainability, or core mission.*
-
-* **Interactive Apps:** No notepads, calculators, or games. These belong in other forks and are not part of CrossPoint's focus. 
-* **Writing / Authoring Tools:** No typed notes, journals, or editors. Input hardware and RAM are wrong for this, and other forks already explore this space. 
-* **Active Connectivity:** No RSS readers, news aggregators, or web browsers. Background Wi-Fi drains the battery and complicates the single-core CPU. 
-* **PDF Rendering:** PDFs are fixed-layout documents, so rendering them requires displaying pages as images rather than reflowable text, resulting in constant panning and zooming that makes for a poor reading experience on e-ink. Out of scope on the current hardware class.
-
+*Rejected because they compromise the device's stability, m
 ### CrossPoint as a downstream foundation
 
 CrossPoint is also used as a foundation for downstream forks with different
